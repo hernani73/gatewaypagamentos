@@ -5,12 +5,11 @@
   "main": "dist/main.js",
   "scripts": {
     "start:api": "npx tsx --env-file=.env src/api/server.ts",
-    "start:worker": "npx tsx --env-file=.env src/worker/consumer.ts",
     "build": "tsc",
     "start": "ts-node src/main.ts"
   },
   "dependencies": {
-    "@opentelemetry/exporter-jaeger": "^2.12.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.223.0",
     "@opentelemetry/instrumentation-http": "^0.223.0",
     "@opentelemetry/instrumentation-kafkajs": "^0.32.0",
     "@opentelemetry/sdk-node": "^0.223.0",
@@ -26,5 +25,6 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.23.15",
     "typescript": "^5.3.3"
-  }
+  },
+  "license": "MIT"
 }

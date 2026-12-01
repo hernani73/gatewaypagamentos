@@ -60,27 +60,10 @@ services:
       - "3000:3000"
     environment:
       - KAFKA_BROKERS=kafka:29092
-      - REDIS_URL=redis://ledger_redis:6379
+      - REDIS_HOST=redis
     depends_on:
       - kafka
       - redis
-    networks:
-      - gateway_network
-
-  worker-ledger:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: gateway_worker_ledger
-    command: ["node", "dist/worker/consumer.js"]
-    environment:
-      - KAFKA_BROKERS=kafka:29092
-      - REDIS_URL=redis://ledger_redis:6379
-      - DATABASE_URL=postgresql://ledger_user:ledger_password@ledger_postgres:5432/ledger_db
-    depends_on:
-      - kafka
-      - redis
-      - postgres
     networks:
       - gateway_network
 
